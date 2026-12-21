@@ -1,27 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solonova Games - Chaotic Space Merge</title>
-<style>
-  body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#0b0b1e; color:#f2f2ff; text-align:center; }
-  main { max-width:640px; margin:0 auto; padding:64px 20px; }
-  h1 { font-size:32px; margin:0 0 8px; }
-  h2 { font-size:22px; font-weight:normal; color:#9ad8ff; margin:0 0 32px; }
-  p { line-height:1.6; }
-  a { color:#ffd248; }
-</style>
+<meta name="description" content="A cute planet-merging puzzle game for Android.">
+<meta property="og:title" content="Solonova Games - Chaotic Space Merge">
+<meta property="og:description" content="A cute planet-merging puzzle game for Android.">
+<meta property="og:image" content="https://tonisezar.github.io/img/og.jpg">
+<link rel="icon" href="img/favicon.png">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,"Segoe UI",system-ui,Arial,sans-serif;background:#0d0b2b;color:#f2f2ff;line-height:1.6}
+.en [lang=tr],.tr [lang=en]{display:none}
+header{background:#fbeec0;color:#1b2f47;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:6px solid #ff8c0a}
+header img{height:64px;display:block}
+.lang button{font:inherit;font-weight:700;border:2px solid #1b2f47;background:none;color:#1b2f47;border-radius:99px;padding:4px 14px;cursor:pointer}
+.en .lang [data-l=en],.tr .lang [data-l=tr]{background:#1b2f47;color:#fbeec0}
+main{max-width:960px;margin:0 auto;padding:0 20px}
+a{color:#ffd248}
+footer{background:#1b2f47;text-align:center;padding:28px 20px;margin-top:56px;color:#fbeec0;font-size:15px}
+footer p{margin:6px 0}
+.hero{display:flex;gap:40px;align-items:center;flex-wrap:wrap;justify-content:center;padding:48px 0 24px}
+.hero>img{width:min(360px,100%);height:auto;border-radius:56px;box-shadow:0 0 60px #7a3cff88}
+.hero div{flex:1 1 320px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0 0 12px;color:#ffd248}
+h2{text-align:center;font-size:28px;margin:48px 0 20px;color:#9ad8ff}
+.btn{display:inline-block;background:#ff8c0a;color:#14102f;font-weight:800;text-decoration:none;padding:14px 28px;border-radius:99px;margin-top:8px}
+.planets{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.planets img{max-width:26vw;object-fit:contain;animation:f 4s ease-in-out infinite}
+@keyframes f{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.planets img{animation:none}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:#1a1646;border:1px solid #3a3190;border-radius:20px;padding:20px}
+.card b{display:block;font-size:19px;color:#ffd248}.card i{font-style:normal;font-size:30px}
+.card p{margin:6px 0 0}.cta{text-align:center;margin-top:48px}
+.hero{flex-direction:column;gap:0;padding-top:0;text-align:center}.hero div{flex:none;max-width:640px}
+#hero{display:block;width:100vw;max-width:none;height:min(540px,62vh);min-height:420px;margin:0 calc(50% - 50vw);flex:none;align-self:stretch;cursor:pointer;touch-action:pan-y}
+@media(max-width:600px){#hero{height:400px;min-height:0}}
+.sub{text-align:center;margin:-12px 0 16px}
+.phone{max-width:600px;margin:0 auto 16px}#arena,#map{display:block;width:100%;border-radius:16px;touch-action:manipulation;cursor:pointer}
+#arena{height:min(720px,135vw)}#map{height:min(620px,130vw)}
+.powers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.powers button{background:#231c63;border:1px solid #3a3190;border-radius:16px;color:#fff;font:inherit;font-size:13px;font-weight:700;padding:8px 2px;cursor:pointer;line-height:1.2}
+.powers button:active{transform:scale(.94)}.powers img{width:min(64px,80%);display:block;margin:0 auto 4px}
+.try{font:inherit;font-weight:800;background:#ff8c0a;color:#14102f;border:0;border-radius:99px;padding:10px 24px;cursor:pointer}
+h2{scroll-margin-top:12px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body{overflow-x:hidden}
+.hero>img{animation:bob 6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-12px) rotate(1deg)}}
+.planets img{cursor:pointer}.planets img.boing{animation:boing .6s}
+@keyframes boing{30%{transform:scale(1.3,.8)}60%{transform:scale(.85,1.2) translateY(-24px)}}
+.toy{background:#1a1646cc;border:1px solid #3a3190;border-radius:24px;padding:12px 12px 16px;text-align:center;margin-bottom:16px}
+.toy b{font-size:20px;color:#ffd248;display:block;margin-top:8px}.toy p{margin:4px 0 0}
+.wstage{position:relative;height:440px;border-radius:16px;overflow:hidden;cursor:pointer;background:#141660}
+.wstage canvas{position:absolute;inset:0;width:100%;height:100%}
+.icep{display:block;width:100%;height:340px;border:0;border-radius:16px;padding:0;cursor:pointer;background:linear-gradient(#08123a,#123a66)}
+.icep canvas{width:100%;height:100%;display:block}
+.clips{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.clips figure{margin:0;flex:0 1 220px;min-width:0}.clips video{width:100%;border-radius:16px;border:2px solid #3a3190;display:block}
+.clips figcaption{text-align:center;font-size:14px;color:#9ad8ff;margin-top:4px}
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.js .reveal.seen{opacity:1;transform:none}
+.card{cursor:pointer;text-align:left;font:inherit;color:inherit}
+.js .card.seen:hover{transform:translateY(-6px);border-color:#ffd248;box-shadow:0 8px 30px #7a3cff66}
+.card span.more{display:block;margin-top:10px;color:#9ad8ff;font-weight:700}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);border:0;border-left:4px solid #ff8c0a;padding:0;background:#17123f;color:#f2f2ff;overflow:hidden}
+dialog[open]{animation:slide .35s ease-out}@keyframes slide{from{transform:translateX(100%)}}
+dialog::backdrop{background:#05041599;backdrop-filter:blur(3px)}
+.track{display:flex;height:calc(100% - 76px);transition:transform .4s;margin-top:0}
+.track article{flex:0 0 100%;padding:56px 32px;overflow:auto}.track i{font-style:normal;font-size:64px}.track h3{color:#ffd248;font-size:28px;margin:12px 0}
+.ctl{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;height:76px}
+.ctl button,.x{font:inherit;font-size:22px;background:#2a2470;color:#fff;border:0;border-radius:50%;width:46px;height:46px;cursor:pointer}
+.x{position:absolute;right:14px;top:14px;z-index:1}.ctl button:disabled{opacity:.3}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
 </head>
 <body>
+<canvas id="sky"></canvas>
+<dialog id="dlg"><button class="x" aria-label="Close">✕</button><div class="track"><article><i>🪐</i><h3><span lang="en">Merge planets</span><span lang="tr">Gezegenleri birleştir</span></h3><p><span lang="en">Drop two identical planets together and a bigger one is born. There are 12 planets, from the Moon to the Blue Giant. If a planet stays above the red line too long, the run ends.</span><span lang="tr">Aynı iki gezegeni çarpıştır, bir üst gezegen doğsun. Ay'dan Mavi Dev'e kadar 12 gezegen var. Bir gezegen kırmızı çizginin üstünde fazla kalırsa tur biter.</span></p><button class="try" data-go="play"><span lang="en">Try it ↓</span><span lang="tr">Dene ↓</span></button></article><article><i>⚡</i><h3><span lang="en">Special powers</span><span lang="tr">Özel güçler</span></h3><p><span lang="en">Shake: rattles the box so jammed planets merge. Planet Rain: showers small planets for big combos. Merge Beam: fuses two same-level planets. Black Hole: swallows asteroids and planets up to Earth.</span><span lang="tr">Sarsıntı: kutuyu sallar, sıkışan gezegenler birleşir. Gezegen Yağmuru: küçük gezegen yağdırır, büyük combo getirir. Birleştirici: aynı seviyedeki iki gezegeni kaynaştırır. Kara Delik: göktaşlarını ve Dünya'ya kadar gezegenleri yutar.</span></p><button class="try" data-go="play"><span lang="en">Try it ↓</span><span lang="tr">Dene ↓</span></button></article><article><i>🗺️</i><h3><span lang="en">Journey mode</span><span lang="tr">Bölüm modu</span></h3><p><span lang="en">Journey has 240 levels. Other modes: Classic, Meteor Run (3 minutes), Zen (no game over), Survival and the Daily Challenge.</span><span lang="tr">Bölüm modunda 240 bölüm var. Diğer modlar: Klasik, Meteor Koşusu (3 dakika), Zen (oyun sonu yok), Hayatta Kalma ve Günlük Meydan Okuma.</span></p><button class="try" data-go="journey"><span lang="en">Try it ↓</span><span lang="tr">Dene ↓</span></button></article><article><i>🎁</i><h3><span lang="en">Daily rewards</span><span lang="tr">Günlük ödüller</span></h3><p><span lang="en">Spin the daily Cosmic Wheel, finish daily quests, collect achievements and decorate your own star system.</span><span lang="tr">Günlük Kozmik Çark'ı çevir, günlük görevleri bitir, başarımları topla ve kendi yıldız sistemini süsle.</span></p></article><article><i>📴</i><h3><span lang="en">Play offline</span><span lang="tr">İnternetsiz oyna</span></h3><p><span lang="en">No sign-in is needed. The game works on your device without a connection. Ads, purchases, leaderboards and cloud save need internet.</span><span lang="tr">Giriş yapmak gerekmez. Oyun cihazında bağlantısız çalışır. Reklam, satın alma, sıralama ve bulut kaydı internet ister.</span></p></article><article><i>🌍</i><h3><span lang="en">7 languages</span><span lang="tr">7 dil</span></h3><p><span lang="en">Play in English, Turkish, German, Spanish, French, Indonesian or Portuguese.</span><span lang="tr">İngilizce, Türkçe, Almanca, İspanyolca, Fransızca, Endonezce veya Portekizce oyna.</span></p></article></div>
+<div class="ctl"><button id="prev" aria-label="Previous">‹</button><span id="num"></span><button id="next" aria-label="Next">›</button></div></dialog><header><img src="img/logo.png" alt="Solonova Games"><div class="lang"><button data-l="en">EN</button> <button data-l="tr">TR</button></div></header>
 <main>
-  <h1>Solonova Games</h1>
-  <h2>Chaotic Space Merge</h2>
-  <p>A cute planet-merging puzzle game for Android. Drop, merge and grow your planets!</p>
-  <p>Kawaii gezegen birleştirme oyunu. Gezegenleri düşür, birleştir ve büyüt!</p>
-  <p><a href="https://play.google.com/store/apps/details?id=com.solonovagames.chaoticspacemerge">Google Play</a></p>
-  <p><a href="https://sites.google.com/view/chaoticspacemerge-privacy/ana-sayfa">Privacy Policy / Gizlilik Politikası</a></p>
-  <p>Contact / İletişim: <a href="mailto:solonovagames@gmail.com">solonovagames@gmail.com</a></p>
+<section class="hero">
+<canvas id="hero" aria-label="Chaotic Space Merge"></canvas>
+<div>
+<h1>Chaotic Space Merge</h1>
+<p><span lang="en">A cute planet-merging puzzle game for Android. Drop, merge and grow your planets before the container overflows!</span><span lang="tr">Android için sevimli bir gezegen birleştirme oyunu. Kutu taşmadan gezegenleri bırak, birleştir ve büyüt!</span></p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.solonovagames.chaoticspacemerge">▶ <span lang="en">Get it on Google Play</span><span lang="tr">Google Play'den indir</span></a>
+<p><small><span lang="en">Contains ads and in-app purchases.</span><span lang="tr">Reklam ve uygulama içi satın alma içerir.</span></small></p>
+</div>
+</section>
+<h2 id="play"><span lang="en">Merge it yourself</span><span lang="tr">Kendin birleştir</span></h2>
+<p class="sub"><span lang="en">Tap to drop planets. Two of a kind merge. Try the four powers!</span><span lang="tr">Dokunup gezegen bırak, aynı ikisi birleşir. Dört gücü de dene!</span></p>
+<div class="toy phone"><canvas id="arena"></canvas><div class="powers"><button data-power="shake"><img src="img/g/b_shake.webp" alt=""><span><span lang="en">Shake</span><span lang="tr">Sarsıntı</span></span></button><button data-power="rain"><img src="img/g/b_rain.webp" alt=""><span><span lang="en">Planet Rain</span><span lang="tr">Gezegen Yağmuru</span></span></button><button data-power="beam"><img src="img/g/b_beam.webp" alt=""><span><span lang="en">Merge Beam</span><span lang="tr">Birleştirici</span></span></button><button data-power="hole"><img src="img/g/b_hole.webp" alt=""><span><span lang="en">Black Hole</span><span lang="tr">Kara Delik</span></span></button></div></div>
+<h2 id="journey"><span lang="en">240 levels</span><span lang="tr">240 bölüm</span></h2>
+<p class="sub"><span lang="en">Follow the rocket, or tap a level.</span><span lang="tr">Roketi izle ya da bir bölüme dokun.</span></p>
+<div class="toy phone"><canvas id="map"></canvas></div>
+<h2><span lang="en">What's inside</span><span lang="tr">Oyunda neler var</span></h2>
+<div class="grid"><button class="card reveal"><i>🪐</i><b><span lang="en">Merge planets</span><span lang="tr">Gezegenleri birleştir</span></b><p><span lang="en">Drop matching planets together and grow them all the way to the Blue Giant.</span><span lang="tr">Aynı gezegenleri buluştur, Mavi Dev'e kadar büyüt.</span></p><span class="more"><span lang="en">Details →</span><span lang="tr">Detaylar →</span></span></button><button class="card reveal"><i>⚡</i><b><span lang="en">Special powers</span><span lang="tr">Özel güçler</span></b><p><span lang="en">Shake, Rain, Merge Beam and Black Hole help you out of tight spots.</span><span lang="tr">Sarsıntı, Yağmur, Birleştirici ve Kara Delik zor anlarda yardım eder.</span></p><span class="more"><span lang="en">Details →</span><span lang="tr">Detaylar →</span></span></button><button class="card reveal"><i>🗺️</i><b><span lang="en">Journey mode</span><span lang="tr">Bölüm modu</span></b><p><span lang="en">240 levels with new mechanics, plus a relaxing Zen mode.</span><span lang="tr">Yeni mekaniklerle 240 bölüm, ayrıca rahat bir Zen modu.</span></p><span class="more"><span lang="en">Details →</span><span lang="tr">Detaylar →</span></span></button><button class="card reveal"><i>🎁</i><b><span lang="en">Daily rewards</span><span lang="tr">Günlük ödüller</span></b><p><span lang="en">Spin the Cosmic Wheel, complete quests and build your own star system.</span><span lang="tr">Kozmik Çark'ı çevir, görevleri tamamla, kendi yıldız sistemini kur.</span></p><span class="more"><span lang="en">Details →</span><span lang="tr">Detaylar →</span></span></button><button class="card reveal"><i>📴</i><b><span lang="en">Play offline</span><span lang="tr">İnternetsiz oyna</span></b><p><span lang="en">The puzzle keeps going without a connection.</span><span lang="tr">Bağlantı olmadan da oynamaya devam et.</span></p><span class="more"><span lang="en">Details →</span><span lang="tr">Detaylar →</span></span></button><button class="card reveal"><i>🌍</i><b><span lang="en">7 languages</span><span lang="tr">7 dil</span></b><p><span lang="en">English, Türkçe, Deutsch, Español, Français, Indonesia, Português.</span><span lang="tr">English, Türkçe, Deutsch, Español, Français, Indonesia, Português.</span></p><span class="more"><span lang="en">Details →</span><span lang="tr">Detaylar →</span></span></button></div>
+<h2><span lang="en">Surprises in space</span><span lang="tr">Uzayda sürprizler</span></h2>
+<div class="toy reveal">
+<div class="wstage" id="wstage" role="button" tabindex="0" aria-label="Wormhole"><canvas class="gl"></canvas><canvas class="ov"></canvas></div>
+<b><span lang="en">Wormhole</span><span lang="tr">Solucan Deliği</span></b>
+<p><span lang="en">It swallows planets and brings them back somewhere else. Tap it!</span><span lang="tr">Gezegenleri yutar, başka bir yerden geri getirir. Dokun!</span></p>
+</div>
+<div class="toy reveal ice">
+<button class="icep" id="icep" aria-label="Ice planet"><canvas id="icec"></canvas></button>
+<b><span lang="en">Ice Planet</span><span lang="tr">Buz Gezegeni</span></b>
+<p><span lang="en">It never merges, and it freezes the little planets that touch it. Tap 3 times to break it!</span><span lang="tr">Birleşmez, ona değen küçük gezegeni dondurur. Kırmak için 3 kez dokun!</span></p>
+</div>
+<div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.solonovagames.chaoticspacemerge">▶ <span lang="en">Get it on Google Play</span><span lang="tr">Google Play'den indir</span></a></div>
 </main>
+<footer>
+<p><span lang="en">Contact</span><span lang="tr">İletişim</span>: <a href="mailto:solonovagames@gmail.com">solonovagames@gmail.com</a></p>
+<p><a href="privacy.html"><span lang="en">Privacy Policy</span><span lang="tr">Gizlilik Politikası</span></a></p>
+<p>© 2026 Solonova Games</p>
+<p><small><span lang="en">All game art, characters and code belong to Solonova Games. Copying or reuse without written permission is not allowed.</span><span lang="tr">Tüm oyun görselleri, karakterleri ve kodları Solonova Games'e aittir. Yazılı izin olmadan kopyalanamaz ve kullanılamaz.</span></small></p>
+</footer>
+<script>
+function setL(l){document.documentElement.className=l;document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){}}
+let s;try{s=localStorage.getItem('lang')}catch(e){}
+setL(s||(navigator.language.startsWith('tr')?'tr':'en'));
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>setL(b.dataset.l)));
+</script><script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// stars
+const c=$('#sky'),x=c.getContext('2d');let W,H,st=[],shoot=null;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;st=Array.from({length:Math.min(140,W*H/8000)},()=>[Math.random()*W,Math.random()*H,Math.random()*1.6+.3,Math.random()*6])}
+function draw(n){x.clearRect(0,0,W,H);for(const[a,b,r,p]of st){x.globalAlpha=.35+.35*Math.sin(n/900+p);x.fillStyle='#fff';x.beginPath();x.arc(a,(b-scrollY*r*.08%H+H)%H,r,0,7);x.fill()}
+ if(!shoot&&Math.random()<.004)shoot={x:Math.random()*W,y:Math.random()*H/2,l:1};
+ if(shoot){x.globalAlpha=shoot.l;x.strokeStyle='#bfe6ff';x.lineWidth=2;x.beginPath();x.moveTo(shoot.x,shoot.y);x.lineTo(shoot.x-60,shoot.y-25);x.stroke();shoot.x+=9;shoot.y+=3.7;if((shoot.l-=.02)<=0)shoot=null}
+ if(!calm)requestAnimationFrame(draw)}
+addEventListener('resize',()=>{size();if(calm)draw(0)});size();draw(0);
+// planets bounce
+$$('.planets img').forEach(p=>p.addEventListener('click',()=>{p.classList.add('boing');setTimeout(()=>p.classList.remove('boing'),600)}));
+// reveal on scroll
+document.body.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.15});
+$$('.reveal').forEach(e=>io.observe(e));
+// sliding pages
+const d=$('#dlg'),tr=$('.track'),n=tr.children.length;let k=0;
+function go(i){k=Math.max(0,Math.min(n-1,i));tr.style.transform=`translateX(${-100*k}%)`;$('#num').textContent=(k+1)+' / '+n;$('#prev').disabled=!k;$('#next').disabled=k===n-1;
+ [...tr.children].forEach((a,j)=>{a.inert=j!==k;a.querySelectorAll('video').forEach(v=>j===k&&!calm?v.play().catch(()=>{v.controls=true}):(v.controls=calm,v.pause()))})}
+d.addEventListener('close',()=>$$('video').forEach(v=>v.pause()));
+$$('.card').forEach((b,i)=>b.addEventListener('click',()=>{d.showModal();go(i)}));
+$$('.try').forEach(b=>b.addEventListener('click',()=>{d.close();document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})}));
+$('#prev').onclick=()=>go(k-1);$('#next').onclick=()=>go(k+1);$('.x').onclick=()=>d.close();
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(k-1);if(e.key==='ArrowRight')go(k+1)});
+let sx=null;d.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+d.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(k+(dx<0?1:-1))});
+})();
+</script>
+<script src="js/common.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/arena.js"></script>
+<script src="js/map.js"></script>
+<script src="js/tex.js"></script>
+<script src="js/wormhole.js"></script>
+<script src="js/ice.js"></script>
 </body>
 </html>
