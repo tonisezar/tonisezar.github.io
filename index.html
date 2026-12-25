@@ -71,7 +71,12 @@ dialog::backdrop{background:#05041599;backdrop-filter:blur(3px)}
 .ctl{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;height:76px}
 .ctl button,.x{font:inherit;font-size:22px;background:#2a2470;color:#fff;border:0;border-radius:50%;width:46px;height:46px;cursor:pointer}
 .x{position:absolute;right:14px;top:14px;z-index:1}.ctl button:disabled{opacity:.3}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.soon{display:flex;gap:28px;align-items:center;background:#1a1646;border:1px solid #3a3190;border-radius:20px;padding:24px}
+.soon img{width:min(220px,38%);height:auto;border-radius:36px;flex:none}
+.soon p{margin:0 0 10px;font-size:18px}.soon ul{margin:0;padding-left:20px}
+@media(max-width:600px){.soon{flex-direction:column}.soon img{width:200px}}
+</style>
 </head>
 <body>
 <canvas id="sky"></canvas>
@@ -107,10 +112,22 @@ dialog::backdrop{background:#05041599;backdrop-filter:blur(3px)}
 <p><span lang="en">It never merges, and it freezes the little planets that touch it. Tap 3 times to break it!</span><span lang="tr">Birleşmez, ona değen küçük gezegeni dondurur. Kırmak için 3 kez dokun!</span></p>
 </div>
 <div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.solonovagames.chaoticspacemerge">▶ <span lang="en">Get it on Google Play</span><span lang="tr">Google Play'den indir</span></a></div>
+<h2 id="tower-mania"><span lang="en">Coming soon: Tower Mania</span><span lang="tr">Yakında: Tower Mania</span></h2>
+<div class="soon reveal">
+<img src="img/tower-mania.webp" width="512" height="512" alt="Tower Mania" loading="lazy">
+<div>
+<p><span lang="en">Our next Android game. The crane swings the floor, you tap to drop it. Stack them straight and build the tallest tower you can!</span><span lang="tr">Sıradaki Android oyunumuz. Vinç katı sallar, sen dokunup bırakırsın. Katları düzgün diz, kurabildiğin en yüksek kuleyi kur!</span></p>
+<ul>
+<li><span lang="en">500 levels and an Endless Mode</span><span lang="tr">500 bölüm ve Sonsuz Mod</span></li>
+<li><span lang="en">New floors and cranes to collect</span><span lang="tr">Toplanacak yeni katlar ve vinçler</span></li>
+<li><span lang="en">Playable in 7 languages</span><span lang="tr">7 dilde oynanabilir</span></li>
+</ul>
+</div>
+</div>
 </main>
 <footer>
 <p><span lang="en">Contact</span><span lang="tr">İletişim</span>: <a href="mailto:solonovagames@gmail.com">solonovagames@gmail.com</a></p>
-<p><a href="privacy.html"><span lang="en">Privacy Policy</span><span lang="tr">Gizlilik Politikası</span></a></p>
+<p><span lang="en">Privacy Policy</span><span lang="tr">Gizlilik Politikası</span>: <a href="privacy.html">Chaotic Space Merge</a> · <a href="tower-mania-privacy.html">Tower Mania</a></p>
 <p>© 2026 Solonova Games</p>
 <p><small><span lang="en">All game art, characters and code belong to Solonova Games. Copying or reuse without written permission is not allowed.</span><span lang="tr">Tüm oyun görselleri, karakterleri ve kodları Solonova Games'e aittir. Yazılı izin olmadan kopyalanamaz ve kullanılamaz.</span></small></p>
 </footer>
